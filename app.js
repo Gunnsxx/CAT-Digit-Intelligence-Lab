@@ -17,12 +17,12 @@
 
 /* ---------- CONFIG (sellers edit this block) ---------- */
 const CFG = {
-    APP_ID: "353LRdVIFF0qscPSnu5uM",                       // your registered Deriv App ID (= OAuth client_id). Empty = the login card asks for it.
+    APP_ID: "356M1zGmtJYh68AXTidql",                       // your registered Deriv App ID (= OAuth client_id). Empty = the login card asks for it.
     REDIRECT_URI: "https://clinton-spec.github.io/fictional-meme/",                 // "" = this page's own URL. Must match the URL registered with Deriv EXACTLY.
     SCOPE: "trade",                   // space-separated; only scopes your app is registered for
     AUTH_URL: "https://auth.deriv.com/oauth2/auth",
     TOKEN_URL: "https://auth.deriv.com/oauth2/token",
-    TOKEN_PROXY: "https://pw-token.clintonpanashejochore.workers.dev/",                  // optional backend that forwards the code exchange (see token-proxy.js)
+    TOKEN_PROXY: "https://cat-digit-intelligence-lab.clintonpanashejochore.workers.dev/",                  // optional backend that forwards the code exchange (see token-proxy.js)
     REST: "https://api.derivws.com"
 };
 
