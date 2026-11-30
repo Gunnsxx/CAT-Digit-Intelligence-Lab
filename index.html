@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight" data-accent="amber" data-density="comfortable">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#06080d">
+    <title>CAT · Digit Intelligence Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="analysis">
+    <div id="app">
+        <!-- ===== TOP BAR ===== -->
+        <header class="top">
+            <button id="navToggle" class="navtog" aria-label="Menu">☰</button>
+            <button id="brand" class="brand" title="CAT · Clinton's Automated Trading">
+                <svg viewBox="0 0 48 48" class="logo" aria-hidden="true">
+                    <path d="M8 10 L16 4 L20 14 M40 10 L32 4 L28 14" class="ear" />
+                    <path d="M6 24 C6 12 16 10 24 10 C32 10 42 12 42 24 C42 36 34 44 24 44 C14 44 6 36 6 24 Z" class="head" />
+                    <ellipse cx="16.5" cy="25" rx="5.2" ry="4.2" class="eye" />
+                    <ellipse cx="31.5" cy="25" rx="5.2" ry="4.2" class="eye" />
+                    <rect x="15.6" y="21" width="1.8" height="8" rx=".9" class="pupil" />
+                    <rect x="30.6" y="21" width="1.8" height="8" rx=".9" class="pupil" />
+                </svg>
+                <span class="brand-t"><b>CAT</b><small>DIGIT INTELLIGENCE LAB</small></span>
+            </button>
+
+            <form id="cmdForm" class="cmd" autocomplete="off">
+                <span class="cmd-p">›</span>
+                <input id="cmdIn" placeholder="What do you want CAT to investigate?  e.g. “Find the best OVER 1 setup across markets”" aria-label="Command">
+                <kbd>/</kbd>
+                <button id="cmdGo" type="submit" class="btn pri">ANALYZE</button>
+                <div id="cmdParse" class="cmd-parse"></div>
+            </form>
+
+            <div class="top-r">
+                <div id="modeBadge" class="mode m-analysis" title="Execution mode"><i></i><b>ANALYSIS</b></div>
+                <div class="conn" title="Connection"><i id="connDot" class="dot off"></i><span id="connText">OFFLINE</span></div>
+                <div class="acct">
+                    <select id="acctSel" hidden aria-label="Account"></select>
+                    <span id="acctBal"></span>
+                </div>
+                <button id="loginBtn" class="btn sm">SIGN IN</button>
+                <button id="logoutBtn" class="btn sm ghost" hidden>SIGN OUT</button>
+            </div>
+        </header>
+
+        <!-- ===== NAV ===== -->
+        <nav id="nav" class="nav" aria-label="Main"></nav>
+
+        <!-- ===== VIEWS (rendered by app.js) ===== -->
+        <main id="main" class="main" tabindex="-1"></main>
+
+        <!-- ===== STATUS BAR ===== -->
+        <footer class="sbar">
+            <span id="sbSrc">—</span>
+            <span id="sbStreams">—</span>
+            <div id="sbJob" class="sbjob" hidden><i></i><span></span></div>
+            <span class="grow"></span>
+            <span id="sbWorker">—</span>
+            <button id="logToggle" class="logbtn">EVENT LOG <i id="logDot" class="logdot"></i></button>
+            <span id="ver" class="mut">v1.0</span>
+        </footer>
+    </div>
+
+    <!-- ===== EVENT LOG DRAWER ===== -->
+    <aside id="logDrawer" class="logdrawer" hidden>
+        <header><b>EVENT LOG</b><span class="grow"></span><button id="logExport" class="btn xs ghost">EXPORT</button><button id="logClear" class="btn xs ghost">CLEAR</button><button id="logClose" class="btn xs">✕</button></header>
+        <div id="logBox" class="logbox"></div>
+    </aside>
+
+    <!-- ===== LOGIN (same element ids as Psychic Winner Manual Pro) ===== -->
+    <div id="loginCard" class="overlay" hidden>
+        <div class="login">
+            <button id="liClose" class="x" aria-label="Close">✕</button>
+            <div class="li-logo">
+                <svg viewBox="0 0 48 48" class="logo big" aria-hidden="true">
+                    <path d="M8 10 L16 4 L20 14 M40 10 L32 4 L28 14" class="ear" />
+                    <path d="M6 24 C6 12 16 10 24 10 C32 10 42 12 42 24 C42 36 34 44 24 44 C14 44 6 36 6 24 Z" class="head" />
+                    <ellipse cx="16.5" cy="25" rx="5.2" ry="4.2" class="eye" />
+                    <ellipse cx="31.5" cy="25" rx="5.2" ry="4.2" class="eye" />
+                    <rect x="15.6" y="21" width="1.8" height="8" rx=".9" class="pupil" />
+                    <rect x="30.6" y="21" width="1.8" height="8" rx=".9" class="pupil" />
+                </svg>
+            </div>
+            <h2>Sign in with Deriv</h2>
+            <p class="mut">Secure OAuth 2.0 (PKCE). CAT never sees your password. Public analysis works without signing in using the DEMO feed.</p>
+            <label id="liAppWrap" class="fld"><span>Deriv App ID</span><input id="liApp" placeholder="your registered app id" inputmode="numeric"></label>
+            <details class="adv">
+                <summary>Advanced</summary>
+                <label class="fld"><span>Token proxy URL (your proxy.js)</span><input id="liProxy" placeholder="https://your-server/token"></label>
+                <div class="fld"><span>Redirect URL to register with Deriv</span>
+                    <div class="inl"><code id="liRedirect"></code><button id="liCopy" class="btn xs" type="button">COPY</button></div>
+                </div>
+            </details>
+            <p id="liFile" class="li-file" hidden>OAuth cannot run from a <code>file://</code> page. Serve this folder over http(s) — e.g. <code>npx serve .</code> — and register that URL.</p>
+            <p id="liMsg" class="li-msg"></p>
+            <button id="liGo" class="btn pri big full">CONTINUE WITH DERIV</button>
+            <button id="liDemo" class="btn ghost full">EXPLORE WITH DEMO DATA</button>
+        </div>
+    </div>
+
+    <!-- ===== LIVE CONFIRMATION ===== -->
+    <div id="liveModal" class="overlay" hidden>
+        <div class="livebox">
+            <div class="lm-h"><span class="lm-badge">LIVE</span>
+                <div>
+                    <h2>Authorize live execution</h2>
+                    <p>Real contracts will be bought on your Deriv account. Review every line.</p>
+                </div>
+            </div>
+            <div id="lmSum" class="lm-sum"></div>
+            <label class="ack"><input type="checkbox" id="lmAck"> I understand this places real trades with real money, that simulated results are not guarantees, and that I can lose my stake.</label>
+            <label id="lmTypeWrap" class="fld" hidden><span>REAL account — type <b>LIVE</b> to confirm</span><input id="lmType" autocomplete="off"></label>
+            <div class="row end"><button id="lmCancel" class="btn ghost">CANCEL</button><button id="lmGo" class="btn danger" disabled>START LIVE SESSION</button></div>
+        </div>
+    </div>
+
+    <!-- ===== GENERIC MODAL ===== -->
+    <div id="modal" class="overlay" hidden>
+        <div class="mdl">
+            <header><h3 id="mdTitle"></h3><button id="mdClose" class="x" aria-label="Close">✕</button></header>
+            <div id="mdBody" class="mdl-b"></div>
+            <footer id="mdFoot" class="mdl-f"></footer>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
