@@ -18,7 +18,7 @@
 /* ---------- CONFIG (sellers edit this block) ---------- */
 const CFG = {
     APP_ID: "356M1zGmtJYh68AXTidql",                       // your registered Deriv App ID (= OAuth client_id). Empty = the login card asks for it.
-    REDIRECT_URI: "https://clinton-spec.github.io/fictional-meme/",                 // "" = this page's own URL. Must match the URL registered with Deriv EXACTLY.
+    REDIRECT_URI: "https://gunnsxx.github.io/CAT-Digit-Intelligence-Lab/",                 // "" = this page's own URL. Must match the URL registered with Deriv EXACTLY.
     SCOPE: "trade",                   // space-separated; only scopes your app is registered for
     AUTH_URL: "https://auth.deriv.com/oauth2/auth",
     TOKEN_URL: "https://auth.deriv.com/oauth2/token",
