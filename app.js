@@ -15,16 +15,6 @@
 ================================================================ */
 "use strict";
 
-/* ---------- CONFIG (sellers edit this block) ---------- */
-const CFG = {
-    APP_ID: "356M1zGmtJYh68AXTidql",                       // your registered Deriv App ID (= OAuth client_id). Empty = the login card asks for it.
-    REDIRECT_URI: "https://gunnsxx.github.io/CAT-Digit-Intelligence-Lab/",                 // "" = this page's own URL. Must match the URL registered with Deriv EXACTLY.
-    SCOPE: "trade",                   // space-separated; only scopes your app is registered for
-    AUTH_URL: "https://auth.deriv.com/oauth2/auth",
-    TOKEN_URL: "https://auth.deriv.com/oauth2/token",
-    TOKEN_PROXY: "https://cat-digit-intelligence-lab.clintonpanashejochore.workers.dev/",                  // optional backend that forwards the code exchange (see token-proxy.js)
-    REST: "https://api.derivws.com"
-};
 
 /*ENGINE-START*/
 function CatEngine() {
@@ -939,14 +929,14 @@ const E = CatEngine();
 
 /* ---------- CONFIG — the same block as Manual Pro (sellers edit this) ---------- */
 const CFG = {
-    APP_ID: "",                       // your registered Deriv App ID (= OAuth client_id). Empty = the login card asks for it.
-    REDIRECT_URI: "",                 // "" = this page's own URL. Must match the URL registered with Deriv EXACTLY.
+    APP_ID: "356M1zGmtJYh68AXTidql",                       // your registered Deriv App ID (= OAuth client_id). Empty = the login card asks for it.
+    REDIRECT_URI: "https://gunnsxx.github.io/CAT-Digit-Intelligence-Lab/",                 // "" = this page's own URL. Must match the URL registered with Deriv EXACTLY.
     SCOPE: "trade",                   // space-separated; only scopes your app is registered for
     AUTH_URL: "https://auth.deriv.com/oauth2/auth",
     TOKEN_URL: "https://auth.deriv.com/oauth2/token",
-    TOKEN_PROXY: "",                  // optional backend that forwards the code exchange (your proxy.js / token-proxy.js)
+    TOKEN_PROXY: "https://cat-digit-intelligence-lab.clintonpanashejochore.workers.dev/",                  // optional backend that forwards the code exchange (your proxy.js / token-proxy.js)
     REST: "https://api.derivws.com",
-    PUBLIC_WS: ""                     // optional: an unauthenticated market-data socket. "" = data rides the authenticated socket (as in Manual Pro), DEMO feed when signed out
+    PUBLIC_WS: "wss://api.derivws.com/trading/v1/options/ws/public"                     // optional: an unauthenticated market-data socket. "" = data rides the authenticated socket (as in Manual Pro), DEMO feed when signed out
 };
 
 /* ---------- constants ---------- */
